@@ -1,0 +1,33 @@
+﻿@model ResturantSystemFrontend.Models.RegisterModel
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <form method="post" asp-action="CreateUser" asp-controller="Resturant" class="row g-3">
+            <div class="col-12 col-md-6">
+                <label for="userName" class="form-label">Full Name</label>
+                <input asp-for="UserName" id="UserName" class="form-control" placeholder="Admin User">
+            </div>
+            <div class="col-12 col-md-6">
+                <label for="userEmail" class="form-label">Email</label>
+                <input asp-for="Email" id="userEmail" class="form-control" placeholder="admin@example.com">
+            </div>
+           
+           
+            <div class="col-12 col-md-6">
+                <label for="userPassword" class="form-label">Password</label>
+                <input asp-for="Password" id="Password" class="form-control" placeholder="New password">
+            </div>
+            <div class="col-12 col-md-6">
+                <label for="userPasswordConfirm" class="form-label">Confirm Password</label>
+                <input asp-for="ConfirmPassword" id="ConfirmPassword" class="form-control" placeholder="Confirm new password">
+            </div>
+            <div class="col-12 d-flex justify-content-end gap-2">
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save me-1"></i>
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+﻿
+
+<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-3">
+    <div>
+        <h4 class="mb-1">Check Availability</h4>
+    </div>
+    <a href="@Url.Action("ListTable", "Resturant")" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>
+        Back to Table
+    </a>
+</div>
+
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>TableId</th>
+                        <th>TableNumber</th>
+                        <th>Capacity</th>
+                        <th>Status</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach (var item in ViewBag.data)
+                    {
+                        <tr>
+                            <td>@item.TableId</td>
+                            <td>@item.TableNumber</td>
+                            <td>@item.Capacity</td>
+                            <td class="text-success">@item.Status</td>
+                           
+                        </tr>
+
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

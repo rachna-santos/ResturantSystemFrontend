@@ -1,0 +1,65 @@
+﻿@model ResturantSystemFrontend.Model.MenuItems
+
+<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-3">
+    <div>
+        <h4 class="mb-1">Edit Menu</h4>
+        <p class="text-muted mb-0 small">Edit  menu item.</p>
+    </div>
+    <div class="mt-2 mt-md-0">
+        <a href="@Url.Action("MenuList","Resturant")" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to Menu
+        </a>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <form method="post" asp-action="EditMenu" asp-controller="Resturant" class="row g-3">
+            <input type="hidden" name="MenuItemId" value="@Model.MenuItemId" />
+            <div class="col-12 col-md-6">
+                <label for="itemName" class="form-label">Name</label>
+                <input asp-for="MenuName" class="form-control" value="@Model.MenuName" id="itemName" placeholder="Enter item name">
+            </div>
+            <div class="col-12 col-md-3">
+                <label for="itemPrice" class="form-label">Price</label>
+                <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    <input asp-for="Price" class="form-control" value="@Model.Price" id="itemPrice" placeholder="0.00" step="0.01">
+                </div>
+            </div>
+            <div class="col-12 col-md-3">
+                <label for="itemCategory" class="form-label">Category</label>
+                <select asp-for="Category" value="@Model.Category" id="itemCategory" class="form-select">
+                    <option selected disabled>Select category</option>
+                    <option>Burger</option>
+                    <option>Piza</option>
+                    <option>Drink</option>
+                    <option>Dessert</option>
+                    <option>FastFood</option>
+                    <option>Rice</option>
+                    <option>BBQ</option>
+
+                </select>
+            </div>
+            <div class="col-12">
+                <label for="itemDescription" class="form-label">Description</label>
+                <textarea asp-for="Description" value="@Model.Description" id="itemDescription" class="form-control" rows="3" placeholder="Short description of the dish"></textarea>
+            </div>
+            <div class="col-12 col-md-4">
+                <label for="itemStatus" class="form-label">Status</label>
+                <select asp-for="IsAvailable" value="@Model.IsAvailable" id="itemStatus" class="form-select">
+                    <option>Available</option>
+                    <option value="true">Limited</option>
+                    <option value="false">Unavailable</option>
+                </select>
+            </div>
+            <div class="col-12 col-md-8 d-flex align-items-end justify-content-md-end gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg me-1"></i>
+                    Update Item
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

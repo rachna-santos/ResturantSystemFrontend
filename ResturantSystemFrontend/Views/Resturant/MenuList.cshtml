@@ -1,0 +1,71 @@
+﻿
+<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-3">
+    <div>
+        <h4 class="mb-1">Menu List</h4>
+        <p class="text-muted mb-0 small">Manage all dishes and beverages.</p>
+    </div>
+    <div class="mt-2 mt-md-0">
+        <a href="@Url.Action("CreateMenu","Resturant")" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>
+            Add Item
+        </a>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                        <th>Category</th>
+                        <th>IsAvailabiity</th>
+                        <th>Actions</th>
+                        <th>Delete</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in ViewBag.MenuItems)
+                    {
+                        <tr>
+                            <td>@item.MenuName</td>
+                            <td>@item.Description</td>
+                            <td>@item.Price</td>
+                            <td>@item.Category</td>
+                            <td>
+                                @if (item.IsAvailable)
+                                {
+                                    <span class="badge bg-success-subtle text-success">Available</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger-subtle text-danger">Unavailable</span>
+                                }
+                            </td>
+                            <td>
+                                <form method="get" asp-action="Editmenu" asp-controller="Resturant" asp-route-id="@item.MenuItemId">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary me-1">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                </form>
+                            </td>
+                            <td>
+                                <form method="post" asp-action="DeleteMenu" asp-controller="Resturant" asp-route-id="@item.MenuItemId">
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                    }
+                    
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
